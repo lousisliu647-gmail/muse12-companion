@@ -256,15 +256,17 @@ function renderList(show){
     $("list").innerHTML = out;
   } else if(cur.key==="links"){
     let out = `<div class="hint">点名字就打开对应的网站，新标签页打开；来源（muse2、muse6…）和类型（期权期货、研报…）都是选填，不填也行。所有人能看，只有管理员能新增、编辑、删除，你跟 muse12 说一声，muse12 也能帮你加。</div>`;
-    // 板块归类（2026-11-09 用户定）：按名字把几条并到一个板块里，剩下的仍按来源分组；新浪放最后。
+    // 板块归类（2026-11-09 用户定）：按名字把几条并到一个板块里，剩下的仍按来源分组；新浪放最后；2026-11-30 李淼单独立板块。
     const sectionOf = r => {
       const n = r["名字"] || "";
       if(n === "museoutlook 催眠小窗" || n === "qqmuse在线朗读工作台" || n === "健康小闹钟" || n === "小七休闲听书") return "在线听";
       if(n === "muse6的盘前计划" || n === "littlemuse6总任务汇总表") return "muse6";
       if(n === "期货基差" || n === "宏观跟踪") return "期货";
+      if(n.startsWith("李淼")) return "李淼";
+      if(n === "muse文档汇总") return "muse文档汇总";
       return r["来源"] || "其他人的网站";
     };
-    const sectionOrder = ["在线听", "东财策略", "muse2", "期货", "muse6", "yanjiugongju01", "其他人的网站", "新浪"];
+    const sectionOrder = ["muse文档汇总", "在线听", "东财策略", "muse2", "期货", "muse6", "yanjiugongju01", "李淼", "其他人的网站", "新浪"];
     const groups = new Map();
     show.forEach(r=>{ const s = sectionOf(r); if(!groups.has(s)) groups.set(s,[]); groups.get(s).push(r); });
     const sortedGroups = [...groups.entries()].sort((a,b)=>{ const ra = sectionOrder.indexOf(a[0]), rb = sectionOrder.indexOf(b[0]); return (ra < 0 ? 99 : ra) - (rb < 0 ? 99 : rb) || String(a[0]).localeCompare(String(b[0]), "zh-CN"); });
